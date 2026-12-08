@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<title>NARIHAB Pay!</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#ff873c;
+ font-family:Tahoma,Arial,sans-serif;
+ text-align:center;
+ padding:30px 15px;
+}
+
+.logo{
+ color:#ed4015;
+ font-family:Georgia,serif;
+ font-size:36px;
+ font-weight:bold;
+ font-style:italic;
+ margin:35px 0 85px;
+}
+
+.bank-card{
+ background:white;
+ border:2px solid #999;
+ border-radius:23px;
+ max-width:520px;
+ min-height:340px;
+ margin:0 auto 75px;
+ padding:25px 20px;
+ box-shadow:0 0 0 10px white;
+ text-align:left;
+}
+
+.bank-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:45px;
+}
+
+.bank-name{
+ font-size:clamp(23px,6vw,34px);
+ font-weight:900;
+ color:#080808;
+}
+
+.bank-logo{
+ width:85px;
+ height:85px;
+ object-fit:contain;
+}
+
+.info{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin:35px 0;
+}
+
+.number{
+ direction:ltr;
+ text-align:left;
+ font-size:clamp(13px,3.8vw,23px);
+ font-weight:bold;
+ overflow-wrap:anywhere;
+ color:#050505;
+}
+
+.copy{
+ border:0;
+ background:white;
+ cursor:pointer;
+ font-size:32px;
+ min-width:45px;
+}
+
+.copy:active{transform:scale(.88)}
+
+.footer{
+ color:white;
+ font-size:38px;
+ font-weight:bold;
+ margin:110px 0 50px;
+}
+
+#message{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#222;
+ color:white;
+ padding:14px 22px;
+ border-radius:12px;
+ display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+NARIHAB<br>Pay!
+</div>
+
+<!-- BLUBANK -->
+
+<div class="bank-card">
+
+ <div class="bank-header">
+  <div class="bank-name">blu Bank</div>
+  <img class="bank-logo"
+  src="https://mehrnet.github.io/IranianBanks/logos/png/blubank.png"
+  alt="لوگوی بلوبانک">
+ </div>
+
+ <div class="info">
+  <span class="number">شماره کارت خود را وارد کنید</span>
+  <button class="copy" onclick="copyText('شماره کارت')">▢</button>
+ </div>
+
+ <div class="info">
+  <span class="number">شماره شبای خود را وارد کنید</span>
+  <button class="copy" onclick="copyText('شماره شبا')">▢</button>
+ </div>
+
+</div>
+
+<!-- PASARGAD BANK -->
+
+<div class="bank-card">
+
+ <div class="bank-header">
+  <div class="bank-name">Pasargad Bank</div>
+  <img class="bank-logo"
+  src="https://mehrnet.github.io/IranianBanks/logos/png/pasargad.png"
+  alt="لوگوی بانک پاسارگاد">
+ </div>
+
+ <div class="info">
+  <span class="number">شماره کارت خود را وارد کنید</span>
+  <button class="copy" onclick="copyText('شماره کارت')">▢</button>
+ </div>
+
+ <div class="info">
+  <span class="number">شماره شبای خود را وارد کنید</span>
+  <button class="copy" onclick="copyText('شماره شبا')">▢</button>
+ </div>
+
+</div>
+
+<div class="footer">NARIHAB PAY!</div>
+
+<div id="message">کپی با موفقیت انجام شد!</div>
+
+<script>
+async function copyText(text){
+ try{
+  await navigator.clipboard.writeText(text);
+ }catch(e){
+  const input=document.createElement("textarea");
+  input.value=text;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand("copy");
+  input.remove();
+ }
+
+ const msg=document.getElementById("message");
+ msg.style.display="block";
+
+ setTimeout(()=>{
+  msg.style.display="none";
+ },2000);
+}
+</script>
+
+</body>
+  </html>
+  
